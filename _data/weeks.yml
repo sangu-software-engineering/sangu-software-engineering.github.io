@@ -58,6 +58,7 @@
   title: "Code quality, safe refactoring, and continuous integration"
   theme: "Improve safely and automate checks"
   summary: "Use tests to support refactoring and TDD. Examine quality metrics and coverage limits, then reuse the Maven build setup in GitHub Actions."
+  url: "/lessons/week-08/"
 - number: 9
   key: architecture
   part: system-and-security
