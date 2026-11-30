@@ -1,0 +1,31 @@
+name: Build the Week 9 Maven project
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'examples/week-09/lending-desk/**'
+      - '.github/workflows/lending-desk.yml'
+  pull_request:
+    paths:
+      - 'examples/week-09/lending-desk/**'
+      - '.github/workflows/lending-desk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: examples/week-09/lending-desk/pom.xml
+      - name: Run unit and integration tests
+        working-directory: examples/week-09/lending-desk
+        run: mvn --batch-mode --no-transfer-progress clean verify

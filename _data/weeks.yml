@@ -64,7 +64,8 @@
   part: system-and-security
   title: "Architecture and component interactions"
   theme: "Connect modules into a system"
-  summary: "Split the application into layers: a small HTTP API, the order service, and a repository that stores orders in a database through JDBC. Use component and sequence diagrams, integration tests, and quality attributes to explain system-wide decisions."
+  summary: "Split an application into layers: a small HTTP API, a service that holds the rules, and a repository that stores data in a database through JDBC. Use component and sequence diagrams, integration tests, and quality attributes to explain system-wide decisions."
+  url: "/lessons/week-09/"
 - number: 10
   key: security
   part: system-and-security
