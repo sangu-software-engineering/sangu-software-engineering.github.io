@@ -72,6 +72,7 @@
   title: "Secure and responsible software construction"
   theme: "Build with responsibility"
   summary: "Identify threats at the HTTP and database boundaries, and protect access, inputs, queries, dependencies, and secrets. Address privacy, accessibility, attribution, and verification of AI-generated code."
+  url: "/lessons/week-10/"
 - number: 11
   key: docker
   part: deliver-and-operate

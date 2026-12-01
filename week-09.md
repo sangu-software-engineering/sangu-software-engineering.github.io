@@ -498,7 +498,7 @@ Context: one process cannot be scaled out or restarted without losing loans. Dec
 | Interaction (sequence) diagram | ურთიერთქმედების დიაგრამა |
 | Integration test | ინტეგრაციული ტესტი |
 | Quality attribute | ხარისხის ატრიბუტი |
-| Reliability | საიმედოობა (reliability) |
+| Reliability | სანდოობა (reliability) |
 | Availability | ხელმისაწვდომობა (availability) |
 | Scalability | მასშტაბირებადობა (scalability) |
 | Architecture documentation | არქიტექტურული დიზაინის დოკუმენტირება |
