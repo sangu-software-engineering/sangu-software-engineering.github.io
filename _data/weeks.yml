@@ -79,6 +79,7 @@
   title: "Runtime environments, Docker, and deployment modelling"
   theme: "Make the runtime reproducible"
   summary: "Understand processes and runtime configuration before introducing Docker images, containers, networks, volumes, and Compose, which runs the application with a database service. Map software to its runtime using deployment views."
+  url: "/lessons/week-11/"
 - number: 12
   key: delivery
   part: deliver-and-operate

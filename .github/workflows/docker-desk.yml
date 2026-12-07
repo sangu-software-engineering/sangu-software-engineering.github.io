@@ -1,0 +1,56 @@
+name: Build and run the Week 11 containers
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'examples/week-11/docker-desk/**'
+      - '.github/workflows/docker-desk.yml'
+  pull_request:
+    paths:
+      - 'examples/week-11/docker-desk/**'
+      - '.github/workflows/docker-desk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: examples/week-11/docker-desk/pom.xml
+      - name: Run unit and HTTP tests
+        working-directory: examples/week-11/docker-desk
+        run: mvn --batch-mode --no-transfer-progress clean verify
+
+  compose:
+    needs: verify
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/week-11/docker-desk
+    env:
+      # A throw-away password for a database that lives only as long as this job.
+      DESK_DB_PASSWORD: ci-only-password
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the image and start both containers
+        run: docker compose up --build --detach --wait
+      - name: Lend an item through the running containers
+        run: |
+          curl --fail --silent localhost:8080/health
+          curl --fail --silent --data item=P-1 --data student=Nino localhost:8080/loans
+          test "$(curl --fail --silent localhost:8080/loans)" = "P-1 Nino"
+      - name: Show the logs
+        if: always()
+        run: docker compose logs
+      - name: Stop and delete the containers and the volume
+        if: always()
+        run: docker compose down --volumes

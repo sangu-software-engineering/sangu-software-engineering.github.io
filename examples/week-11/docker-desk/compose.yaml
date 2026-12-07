@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: desk
+      POSTGRES_USER: desk
+      POSTGRES_PASSWORD: ${DESK_DB_PASSWORD:?Set DESK_DB_PASSWORD in .env}
+    volumes:
+      - desk-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready --username=desk --dbname=desk"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  app:
+    build: .
+    environment:
+      DESK_DB_URL: jdbc:postgresql://db:5432/desk
+      DESK_DB_USER: desk
+      DESK_DB_PASSWORD: ${DESK_DB_PASSWORD:?Set DESK_DB_PASSWORD in .env}
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      # The Java runtime image happens to include curl; the app's own /health does the checking.
+      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:8080/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  desk-data:

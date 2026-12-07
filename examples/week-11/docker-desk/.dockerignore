@@ -1,0 +1,5 @@
+# Not sent to docker build: build output, secrets, and editor files.
+target/
+.env
+.idea/
+.vscode/
